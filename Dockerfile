@@ -1,9 +1,9 @@
 # To use this Dockerfile, you have to set `output: 'standalone'` in your next.config.js file.
 # From https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile
 
-ARG NODE_VERSION=24.18-alpine
+ARG NODE_VERSION=22.23.2-alpine
 
-FROM node:${NODE_VERSION} AS base 
+FROM node:${NODE_VERSION} AS base
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -13,7 +13,7 @@ WORKDIR /app
 
 RUN corepack enable
 
-# Install dependencies based on the preferred package manager
+# Install dependencies
 COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml ./
 
 # Install project dependencies with frozen lockfile for reproducible builds
