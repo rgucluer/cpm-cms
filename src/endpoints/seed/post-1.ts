@@ -105,7 +105,7 @@ export const post1: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> 
                       direction: 'ltr',
                       format: '',
                       indent: 0,
-                      textFormat: 0,
+                      textFormat: 1,
                       version: 1,
                     },
                   ],
