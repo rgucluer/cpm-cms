@@ -5,6 +5,9 @@ ARG NODE_VERSION=22.24.0-alpine
 
 FROM node:${NODE_VERSION} AS base
 
+# Install dependencies only when needed
+FROM base AS deps
+
 ENV NODE_ENV production
 
 # Next.js collects completely anonymous telemetry data about general usage.
@@ -12,17 +15,15 @@ ENV NODE_ENV production
 # Uncomment the following line in case you want to disable telemetry during the build.
 ENV NEXT_TELEMETRY_DISABLED 1
 
-# Install dependencies only when needed
-FROM base AS deps
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 RUN apk add --no-cache libc6-compat
+
 WORKDIR /app
 
 # Install dependencies
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* pnpm-workspace.yaml ./
 
 # Install project dependencies with frozen lockfile for reproducible builds
-
 RUN \
   if [ -f pnpm-lock.yaml ]; then \
     npm install -g corepack@latest --force && \

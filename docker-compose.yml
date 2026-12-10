@@ -4,7 +4,7 @@ services:
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     pull_policy: build
-    image: custom-payload-website:3.95.0-build.1
+    image: custom-payload-website:3.95.0-build.3
     build:
       context: .
       dockerfile: Dockerfile
