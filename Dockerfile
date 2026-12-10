@@ -11,37 +11,25 @@ FROM base AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
-RUN corepack enable
-
-# Install dependencies
-COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml ./
-
-# Install project dependencies with frozen lockfile for reproducible builds
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
-  if [ -f pnpm-lock.yaml ]; then \
-    corepack enable pnpm && corepack prepare pnpm@latest-11 --activate && pnpm install --frozen-lockfile; \
-  else \
-    echo "No lockfile found." && exit 1; \
-  fi
-
-
-FROM base AS builder
-WORKDIR /app
-
-COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* pnpm-workspace.yaml ./
+ENV NODE_ENV production
 
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
-ENV NODE_ENV production
+RUN npm install -g corepack@latest --force && \
+    corepack enable && \
+    corepack enable pnpm \
+    corepack prepare pnpm@latest-11 --activate;
 
-RUN corepack enable
+# Install dependencies
+COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* pnpm-workspace.yaml ./
 
+# Install project dependencies with frozen lockfile for reproducible builds
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
   if [ -f pnpm-lock.yaml ]; then \
-    corepack enable pnpm && corepack prepare pnpm@latest-11 --activate; \
+    pnpm install --frozen-lockfile; \
   else \
     echo "No lockfile found." && exit 1; \
   fi
