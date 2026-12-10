@@ -24,7 +24,7 @@ COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* pnpm-workspace.y
 # Install project dependencies with frozen lockfile for reproducible builds
 
 RUN \
-  if [ -f pnpm-lock.yaml ]; then 
+  if [ -f pnpm-lock.yaml ]; then \
     npm install -g corepack@latest --force && \
     corepack enable && \
     corepack enable pnpm && \
