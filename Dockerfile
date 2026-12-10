@@ -18,8 +18,7 @@ FROM base AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
-    npm install -g corepack@latest --force && \
+RUN npm install -g corepack@latest --force && \
     corepack enable && \
     corepack enable pnpm \
     corepack prepare pnpm@latest-11 --activate;
@@ -28,8 +27,8 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* pnpm-workspace.yaml ./
 
 # Install project dependencies with frozen lockfile for reproducible builds
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
-  if [ -f pnpm-lock.yaml ]; then \
+RUN \
+  if [ -f pnpm-lock.yaml ]; then 
     pnpm install --frozen-lockfile; \
   else \
     echo "No lockfile found." && exit 1; \
