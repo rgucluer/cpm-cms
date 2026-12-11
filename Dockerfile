@@ -39,9 +39,9 @@ FROM deps AS laststage
 
 WORKDIR /app
 
-COPY --from deps --chown=node:node . .
-COPY --from deps --chown=node:node /app/node_modules ./node_modules
-COPY --from deps --chown=node:node --chmod=744 ./after-deploy.sh ./
+COPY --from=deps --chown=node:node . .
+COPY --from=deps --chown=node:node /app/node_modules ./node_modules
+COPY --from=deps --chown=node:node --chmod=744 ./after-deploy.sh ./
 
 EXPOSE 3000
 
