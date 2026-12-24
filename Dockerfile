@@ -1,7 +1,7 @@
 # To use this Dockerfile, you have to set `output: 'standalone'` in your next.config.js file.
 # From https://github.com/vercel/next.js/blob/canary/examples/with-docker/Dockerfile
 
-ARG NODE_VERSION=24.23.0-alpine
+ARG NODE_VERSION=24-alpine
 
 FROM node:${NODE_VERSION} AS base
 
@@ -11,15 +11,13 @@ FROM base AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
-# RUN corepack enable
-
 # Install dependencies
 COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml ./
 
 # Install project dependencies with frozen lockfile for reproducible builds
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
   if [ -f pnpm-lock.yaml ]; then \
-    corepack enable pnpm && corepack prepare pnpm@latest-11 --activate && pnpm install --frozen-lockfile; \
+    corepack enable && corepack enable pnpm && corepack prepare pnpm@latest-11 --activate && pnpm install --frozen-lockfile; \
   else \
     echo "No lockfile found." && exit 1; \
   fi
@@ -37,11 +35,10 @@ COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* pnpm-workspace.y
 
 ENV NODE_ENV production
 
-# RUN corepack enable
 
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
   if [ -f pnpm-lock.yaml ]; then \
-    corepack enable pnpm && corepack prepare pnpm@latest-11 --activate; \
+    corepack enable && corepack enable pnpm && corepack prepare pnpm@latest-11 --activate; \
   else \
     echo "No lockfile found." && exit 1; \
   fi
