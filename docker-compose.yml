@@ -4,11 +4,10 @@ services:
     extra_hosts:
       - 'host.docker.internal:host-gateway'
     pull_policy: build
-    image: custom-payload-website:3.97.0-build.2
+    image: custom-payload-website:3.97.0-build.3
     build:
       context: .
       dockerfile: Dockerfile
-      # network: host
     environment:
       - 'NODE_ENV=production'
     healthcheck:
@@ -21,8 +20,6 @@ services:
     expose:
       - 3000
     working_dir: /home/node/app/
-    # command: 'sh -c "node server.js"'
-    # command: 'sh -c "tail -f /dev/null"'
     command: >
       sh -c '
       if [ -f ./server.js ]; then
